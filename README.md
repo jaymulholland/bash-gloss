@@ -8,6 +8,8 @@ written by a model running locally in [Ollama](https://ollama.com), so it costs 
 Claude tokens: the mod sends the call to your own machine and draws the reply on
 screen.
 
+its a short response to elaborate a little for when you're curious - have you ever been watching your agent doing things and you wonder: "why is it wanting to do that command?" or "what did it just do?". this add-on gives you that little bit of insight you need - incorporated into the claude code visual extension chat messaging interface. and it pings a local model to do the interpretation- so you arent increasing your token usage per-prompt.
+
 ```
 Bash  f=src/app.tsx && sed -i 's/oldName(/newName(/g' $f
   ↳ DOES: Renames the function oldName to newName throughout the file
@@ -21,14 +23,16 @@ Bash  f=src/app.tsx && sed -i 's/oldName(/newName(/g' $f
 
 - This is a plugin for Claude Code. To install it, paste this README into Claude Code and
   ask it to follow the "For agents" steps, or follow "For humans" below.
-- It sends a prompt to a local model on every gloss, so it uses your GPU and may slow down
-  a machine that is already under load.
+  
+- It sends a prompt to a local model on every gloss, so it uses as much GPU as it needs for
+- every prompt you send,and may slow down a machine that is already under load.
+- at 64k tokens, its pretty reliable, with not too many failures.
 
-## Why bash-gloss?
 
 A gloss is a quick definition or explanatory note, added to your commands. It's pretty simple.
-It gives hints that help you learn and understand what your tool calls actually do. You get
-more insight, and because the model is local, the plugin has zero token overhead.
+It gives hints that help you learn and understand what your tool calls are doing. this is
+a baseline framework- bring your own harness config—define project rules, 
+reusable task workflows, safety guardrails, and local model context/instruction files.
 
 I have to stress that it *hints*: a small local model can definitely make mistakes,
 understate dangers, and misrepresent commands. You could of course adjust this add-on to
